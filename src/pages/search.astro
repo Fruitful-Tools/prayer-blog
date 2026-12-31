@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="搜尋禱告" path="/search" noindex>
+  <div class="reading">
+    <h1>搜尋禱告</h1>
+    <form id="prayer-search" role="search" hidden>
+      <label for="search-text">標題、經文、正文或標籤</label>
+      <div class="search-row">
+        <input
+          id="search-text"
+          type="search"
+          autocomplete="off"
+          required
+          maxlength="160"
+        />
+        <button type="submit">搜尋</button>
+      </div>
+    </form>
+    <noscript>
+      <p>
+        請啟用 JavaScript 搜尋，或<a href="/tags">依標籤瀏覽禱告</a>。
+      </p>
+    </noscript>
+    <p id="search-status" role="status"></p>
+    <ol id="search-results" class="search-results"></ol>
+  </div>
+  <script is:inline type="module" src="/search.js"></script>
+</Base>

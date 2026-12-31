@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import { series } from '@/lib/site';
+---
+
+<Base title="禱告計畫" path="/projects">
+  <h1>禱告計畫</h1>
+  <ul class="project-grid">
+    {Object.values(series).map((project) => (
+      <li>
+        <a href={project.href}>
+          <img src={project.image} alt="" loading="lazy" />
+          <h2>{project.title}</h2>
+        </a>
+        <p>{project.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

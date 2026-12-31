@@ -1,0 +1,7 @@
+# Publishing and recovery
+
+The shared publication workflow checks every PR with read-only access. The first main build can produce a staged artifact until the exact hostname and Worker are provisioned. The verified Worker uses `dist/`, disables alternate endpoints, and accepts main releases only from `Fruitful-Tools/prayer-blog`. Its release job uses the Worker-specific `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Once bootstrap and the HTTPS binding are verified, set the `PRAYER_DEPLOY_READY` repository variable to `true` for subsequent main releases. [Workflow](../.github/workflows/prayer.yml)
+
+For a release failure, read the deployment and verification receipt. Restore a previously verified version using the workflow's recovery dispatch from `main`. Supply the Worker name, active deployment ID, verified version ID and its successful run. Recheck HTTPS and restore the source through a reviewed change.
+
+An installed browser can keep a cached release after a server rollback. Confirm that `/sw.js` serves the expected version and that an existing browser updates or waits until its tabs close. If the normal worker cannot recover, build the reviewed source with `PRAYER_REPAIR_SW=1 npm run build` and validate it on loopback before deploying that repair at `/sw.js` from an explicitly reviewed recovery change. It restores online reads and preserves offline caches. Restore the regular worker and confirm offline readiness again.
