@@ -43,8 +43,17 @@ test('mobile menu and persisted theme work without a client framework', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+  await expect(page.locator('body')).toHaveCSS(
+    'background-color',
+    'rgb(252, 250, 246)',
+  );
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    'content',
+    '#fcfaf6',
+  );
   await page.getByText('選單', { exact: true }).click();
   await page
     .getByRole('navigation', { name: '行動版主選單' })
@@ -56,6 +65,14 @@ test('mobile menu and persisted theme work without a client framework', async ({
   await page.getByRole('button', { name: '切換深色主題' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS(
+    'background-color',
+    'rgb(24, 22, 18)',
+  );
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    'content',
+    '#181612',
+  );
 });
 
 test('Chinese body-only phrase and Scripture search, including an offline cold launch', async ({

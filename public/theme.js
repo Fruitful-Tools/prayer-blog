@@ -10,6 +10,11 @@
   const apply = () => {
     const dark = theme === 'dark' || (theme !== 'light' && system.matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const browserColor = document.querySelector('meta[name="theme-color"]');
+    const paper = getComputedStyle(document.documentElement)
+      .getPropertyValue('--paper')
+      .trim();
+    if (browserColor && paper) browserColor.content = paper;
     const toggle = document.querySelector('[data-theme-toggle]');
     if (toggle) {
       toggle.textContent = dark ? '淺色' : '深色';
