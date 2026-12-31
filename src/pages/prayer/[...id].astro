@@ -5,6 +5,7 @@ import Base from '@/layouts/Base.astro';
 import {
   prayerAuthors,
   prayerPath,
+  prayerTag,
   publishedPrayers,
   type Prayer,
 } from '@/lib/prayers';
@@ -27,6 +28,9 @@ const { prayer, previous, next } = Astro.props;
 const { Content, headings } = await render(prayer);
 const authors = await prayerAuthors(prayer);
 const { title, date, lastmod, summary, tags, source } = prayer.data;
+const searchTags = [
+  ...new Set(tags.flatMap((tag) => [prayerTag(tag).label, tag])),
+].join(' ');
 const path = prayerPath(prayer);
 const collection = series[prayer.id.split('/')[0] as keyof typeof series];
 ---
@@ -60,7 +64,7 @@ const collection = series[prayer.id.split('/')[0] as keyof typeof series];
         </div>
         <meta data-pagefind-meta="summary[content]" content={summary} />
         <span class="sr-only">
-          {summary} {tags.join(' ')}
+          {summary} <span aria-hidden="true">{searchTags}</span>
         </span>
       </header>
       <div class="prose" data-prayer-body>

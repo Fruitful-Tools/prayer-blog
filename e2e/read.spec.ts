@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('legacy reader URLs, attributions, links, feeds and 404s', async ({
+test('legacy reader URLs, attributions, links and 404s', async ({
   page,
   request,
 }) => {
@@ -34,9 +34,42 @@ test('legacy reader URLs, attributions, links, feeds and 404s', async ({
   );
   expect((await request.get('/prayer/page/1')).status()).toBe(200);
   expect((await request.get('/prayer/does-not-exist')).status()).toBe(404);
-  expect(await (await request.get('/tags/child/feed.xml')).text()).toContain(
-    '<rss',
-  );
+});
+
+test('Traditional Chinese tag labels preserve the published English URLs', async ({
+  page,
+  request,
+}) => {
+  const tags = [
+    ['blessing', '祝福'],
+    ['husband', '丈夫'],
+    ['wife', '妻子'],
+    ['child', '孩子'],
+    ['luke-prayer', '路加福音的禱告'],
+    ['spiritual-formation', '靈命塑造'],
+    ['family', '家人'],
+  ];
+  for (const path of ['/prayer', '/tags']) {
+    await page.goto(path);
+    for (const [id, label] of tags) {
+      await expect(
+        page.getByRole('link', { name: new RegExp(`^${label} \\(\\d+\\)$`) }),
+      ).toHaveAttribute('href', `/tags/${id}`);
+    }
+  }
+  await page.getByRole('link', { name: /^孩子 \(\d+\)$/ }).click();
+  await expect(page).toHaveURL(/\/tags\/child$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: '孩子' }),
+  ).toBeVisible();
+
+  await page.goto('/prayer/for-children/day1');
+  await expect(
+    page.getByRole('link', { name: '孩子', exact: true }),
+  ).toHaveAttribute('href', '/tags/child');
+  const feed = await request.get('/tags/child/feed.xml');
+  expect(feed.ok()).toBe(true);
+  expect(await feed.text()).toContain('<channel><title>孩子</title>');
 });
 
 test('mobile menu and persisted theme work without a client framework', async ({
@@ -75,7 +108,7 @@ test('mobile menu and persisted theme work without a client framework', async ({
   );
 });
 
-test('Chinese body-only phrase and Scripture search, including an offline cold launch', async ({
+test('Chinese tag, body and Scripture search, including an offline cold launch', async ({
   browser,
 }) => {
   const context = await browser.newContext();
@@ -87,14 +120,21 @@ test('Chinese body-only phrase and Scripture search, including an offline cold l
   const offline = await context.newPage();
   await offline.goto('http://127.0.0.1:4321/search');
   const input = offline.getByRole('searchbox');
+  const search = offline.getByRole('button', { name: '搜尋', exact: true });
+  const results = offline.locator('#search-results');
+  for (const tag of ['靈命塑造', 'spiritual-formation']) {
+    await input.fill(tag);
+    await search.click();
+    await expect(
+      results.locator('a[href="/prayer/luke-prayer/noon-prayer"]'),
+    ).toBeVisible();
+  }
   await input.fill('"戴上救恩的頭盔"');
-  await offline.getByRole('button', { name: '搜尋', exact: true }).click();
-  const result = offline
-    .locator('#search-results')
-    .getByRole('link', { name: '第1天-成為禱告的父母' });
+  await search.click();
+  const result = results.getByRole('link', { name: '第1天-成為禱告的父母' });
   await expect(result).toBeVisible();
   await input.fill('約15:16');
-  await offline.getByRole('button', { name: '搜尋', exact: true }).click();
+  await search.click();
   await expect(result).toBeVisible();
   await result.click();
   await expect(offline.locator('[data-prayer-body]')).toContainText(
