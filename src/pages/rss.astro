@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/lib/site';
+
+const feedUrl = new URL('/feed.xml', site.origin).href;
+---
+
+<Base title="RSS 訂閱" path="/rss" noindex>
+  <div class="reading">
+    <h1>RSS 訂閱</h1>
+    <p>將下方網址貼到 RSS 閱讀器，就能收到新發布的禱告。</p>
+    <div class="rss-subscribe">
+      <label for="rss-url">訂閱網址</label>
+      <div class="input-row">
+        <input id="rss-url" type="url" value={feedUrl} readonly />
+        <button id="rss-copy" type="button" hidden>
+          複製網址
+        </button>
+      </div>
+      <p id="rss-copy-status" role="status"></p>
+    </div>
+  </div>
+  <script is:inline type="module" src="/rss.js"></script>
+</Base>

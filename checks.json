@@ -11,6 +11,7 @@
   { "path": "/about", "status": 200, "mime": "text/html" },
   { "path": "/projects", "status": 200, "mime": "text/html" },
   { "path": "/search", "status": 200, "mime": "text/html" },
+  { "path": "/rss", "status": 200, "mime": "text/html" },
   { "path": "/offline", "status": 200, "mime": "text/html" },
   { "path": "/manifest.webmanifest", "status": 200 },
   { "path": "/sw.js", "status": 200 },

@@ -325,17 +325,28 @@ time,
 .project-grid p {
   margin: 0.9rem;
 }
-.search-row {
+.input-row {
   display: flex;
   gap: 0.55rem;
   margin-block: 0.6rem 1rem;
 }
-.search-row input {
+.input-row input {
   flex: 1;
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: 0.4rem;
   padding: 0.5rem;
+}
+.rss-subscribe {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+}
+.rss-subscribe .input-row {
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.rss-subscribe input {
+  flex-basis: 25rem;
 }
 .search-results li {
   border-bottom: 1px solid var(--line);
