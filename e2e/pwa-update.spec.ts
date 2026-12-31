@@ -7,6 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 const cachePrefix = 'prayer-offline-';
 const offlineStatus = '[data-offline-status]';
 const sample = '/prayer/for-wife/day30';
+const throttled = '/prayer/for-children/day1';
 const types: Record<string, string> = {
   html: 'text/html',
   js: 'text/javascript',
@@ -66,11 +67,21 @@ test('keeps a healthy snapshot through a failed refresh, upgrades existing insta
   if (!version) throw new Error('Missing offline release version');
   const later = 'f'.repeat(64);
   const second = first.replace(version, later);
-  let state: 'legacy' | 'first' | 'failed' | 'second' | 'repair' = 'legacy';
+  let throttledHits = 0;
+  let state: 'legacy' | 'first' | 'failed' | 'throttled' | 'repair' = 'legacy';
 
   const server = createServer(async (request, response) => {
     try {
       const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      if (
+        state === 'throttled' &&
+        path === throttled &&
+        throttledHits++ === 0
+      ) {
+        response.writeHead(429, { 'cache-control': 'no-store' });
+        response.end();
+        return;
+      }
       let file = path === '/' ? '/index.html' : decodeURIComponent(path);
       if (!file.split('/').at(-1)?.includes('.')) file += '.html';
       const root = state === 'legacy' && legacyDir ? legacyDir : dir;
@@ -134,10 +145,11 @@ test('keeps a healthy snapshot through a failed refresh, upgrades existing insta
     await expect(page.locator('[data-prayer-body]')).toBeVisible();
 
     await context.setOffline(false);
-    state = 'second';
+    state = 'throttled';
     await update();
     await activate(page);
     await expect(page.locator(offlineStatus)).toHaveText('可離線閱讀');
+    expect(throttledHits).toBe(2);
     expect(await versions()).toEqual(
       expect.arrayContaining([cachePrefix + version, cachePrefix + later]),
     );
