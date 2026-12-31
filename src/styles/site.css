@@ -68,7 +68,6 @@ summary:hover {
 .site-name,
 .wide-nav,
 .header-controls,
-.footer-links,
 .intro-links {
   display: flex;
   align-items: center;
@@ -354,18 +353,51 @@ time,
   font-weight: 700;
 }
 .site-footer {
-  padding: 1.5rem 0 3rem;
+  padding-block: 1rem 2rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
-.site-footer > * + * {
-  margin-top: 0.75rem;
+.footer-row,
+.footer-links,
+.footer-offline,
+.footer-consent,
+.footer-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
 }
-.site-footer p {
-  margin-bottom: 0.4rem;
+.footer-row,
+.footer-consent {
+  gap: 0.65rem 1.25rem;
+}
+.footer-row {
+  justify-content: space-between;
 }
 .footer-links {
-  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.footer-links a,
+.footer-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+}
+.footer-links button {
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+}
+.footer-links button:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.footer-consent {
+  border-top: 1px solid var(--line);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
 }
 
 @media (max-width: 47.99rem) {
@@ -384,6 +416,10 @@ time,
   }
   .prayer-list > li {
     grid-template-columns: 1fr;
+  }
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

@@ -5,6 +5,16 @@ import { series } from './site';
 export type Prayer = CollectionEntry<'prayers'>;
 export const prayersPerPage = 5;
 
+const tagLabels = new Map([
+  ['blessing', '祝福'],
+  ['husband', '丈夫'],
+  ['wife', '妻子'],
+  ['child', '孩子'],
+  ['luke-prayer', '路加福音的禱告'],
+  ['spiritual-formation', '靈命塑造'],
+  ['family', '家人'],
+]);
+
 export function prayerPath(prayer: Prayer) {
   return `/prayer/${prayer.id}`;
 }
@@ -15,6 +25,11 @@ export function pagePath(page: number) {
 
 export function tagPath(tag: string) {
   return `/tags/${encodeURIComponent(tag)}`;
+}
+
+export function prayerTag(value: string) {
+  const id = slug(value);
+  return { id, label: tagLabels.get(id) ?? value };
 }
 
 export async function publishedPrayers() {
@@ -58,9 +73,9 @@ export function prayerTags(prayers: Prayer[]) {
     { id: string; label: string; prayers: Prayer[] }
   >();
   for (const prayer of prayers) {
-    for (const label of prayer.data.tags) {
-      const id = slug(label);
-      if (!id) throw new Error(`Empty tag slug: ${label} on ${prayer.id}`);
+    for (const value of prayer.data.tags) {
+      const { id, label } = prayerTag(value);
+      if (!id) throw new Error(`Empty tag slug: ${value} on ${prayer.id}`);
       const group = tags.get(id) ?? { id, label, prayers: [] };
       if (!group.prayers.includes(prayer)) group.prayers.push(prayer);
       tags.set(id, group);

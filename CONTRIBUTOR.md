@@ -23,6 +23,8 @@ authors: ['default']
 
 The collection schema also accepts `lastmod` as a quoted ISO date. Keep private writing outside this public repository. [Content schema](src/content.config.ts)
 
+Use existing tag values in frontmatter to preserve their public URLs. The tag map supplies the Traditional Chinese labels. [Tag map](src/lib/prayers.ts)
+
 ## Work on the site
 
 Use Node 24.18.0 and npm 11.16.0. Run `npm ci`, then `npm run dev`. Put shared page UI in `src/components` or `src/layouts`, route templates in `src/pages`, and reader assets in `public/static`. [Development](docs/development.md)

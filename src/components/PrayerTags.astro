@@ -1,6 +1,5 @@
 ---
-import { tagPath } from '@/lib/prayers';
-import { slug } from 'github-slugger';
+import { prayerTag, tagPath } from '@/lib/prayers';
 
 interface Props {
   tags: string[];
@@ -11,9 +10,9 @@ const { tags } = Astro.props;
 
 {tags.length > 0 && (
   <ul class="chips" aria-label="標籤">
-    {tags.map((tag) => (
+    {tags.map(prayerTag).map(({ id, label }) => (
       <li>
-        <a href={tagPath(slug(tag))}>{tag}</a>
+        <a href={tagPath(id)}>{label}</a>
       </li>
     ))}
   </ul>
