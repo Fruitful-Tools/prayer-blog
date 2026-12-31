@@ -22,32 +22,31 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
     // Analytics stays off until the reader makes a choice.
   }
 
-  function pageView() {
-    if (choice !== 'allow' || counted) return;
-    counted = true;
+  function start() {
+    window[disableKey] = false;
     const referrer = document.referrer ? new URL(document.referrer) : null;
-    gtag('event', 'page_view', {
+    const page = {
       page_location: location.origin + location.pathname,
       page_referrer:
         referrer?.origin === location.origin
           ? referrer.origin + referrer.pathname
           : (referrer?.origin ?? ''),
       page_title: document.title,
-    });
-  }
-
-  function start() {
-    window[disableKey] = false;
+    };
     if (!started) {
       started = true;
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurement)}`;
       gtag('js', new Date());
-      gtag('config', measurement, { send_page_view: false });
+      // Give enhanced-measurement events the same URL defaults as the page view.
+      gtag('config', measurement, { ...page, send_page_view: false });
       document.head.append(script);
     }
-    pageView();
+    if (!counted) {
+      counted = true;
+      gtag('event', 'page_view', page);
+    }
   }
 
   function render() {
