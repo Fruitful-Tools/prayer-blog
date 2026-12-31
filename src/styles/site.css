@@ -2,24 +2,24 @@
 
 :root {
   color-scheme: light;
-  --paper: #fffcfa;
-  --ink: #27201f;
-  --muted: #675858;
-  --accent: #963550;
-  --line: #e5d8d8;
-  --panel: #f9eded;
+  --paper: #fcfaf6;
+  --ink: #25211c;
+  --muted: #635a4f;
+  --accent: #714e32;
+  --line: #dfd8ca;
+  --panel: #f3eee3;
   --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   font-family: system-ui, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #1e191c;
-  --ink: #f3e7e9;
-  --muted: #c8b7be;
-  --accent: #ffafc4;
-  --line: #58444d;
-  --panel: #322429;
+  --paper: #181612;
+  --ink: #f3eee3;
+  --muted: #bcb1a2;
+  --accent: #d5b58c;
+  --line: #473e32;
+  --panel: #231f1a;
 }
 
 body {
@@ -98,6 +98,13 @@ summary:hover {
 .header-controls button,
 .header-controls summary {
   white-space: nowrap;
+}
+.wide-nav a,
+.mobile-nav a,
+.header-search,
+.prayer-list h2 a,
+.project-grid h2 {
+  color: var(--ink);
 }
 [aria-current='page'] {
   font-weight: 700;
