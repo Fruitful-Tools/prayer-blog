@@ -17,7 +17,7 @@ test('analytics waits for consent and reports one sanitized page view per full n
       <button data-analytics-allow>Allow</button>
       <button data-analytics-deny>Deny</button>
       <button data-analytics-settings hidden>Settings</button>
-      </div><a href="/analytics-test/second">Next</a><script type="module" src="/analytics.js"></script>`,
+      </div><a href="/analytics-test/second?query=private#fragment">Next</a><script type="module" src="/analytics.js"></script>`,
     }),
   );
   const events = () =>
@@ -33,6 +33,15 @@ test('analytics waits for consent and reports one sanitized page view per full n
   expect(loaded).toBe(0);
   await page.getByRole('button', { name: 'Allow' }).click();
   await expect.poll(() => loaded).toBe(1);
+  expect((await events()).find((event) => event[0] === 'config')).toEqual([
+    'config',
+    'G-TEST000001',
+    expect.objectContaining({
+      page_location: baseURL + '/analytics-test/first',
+      page_referrer: '',
+      send_page_view: false,
+    }),
+  ]);
   expect((await events()).filter((event) => event[1] === 'page_view')).toEqual([
     [
       'event',
@@ -44,6 +53,15 @@ test('analytics waits for consent and reports one sanitized page view per full n
   ]);
   await page.getByRole('link', { name: 'Next' }).click();
   await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible();
+  expect((await events()).find((event) => event[0] === 'config')).toEqual([
+    'config',
+    'G-TEST000001',
+    expect.objectContaining({
+      page_location: baseURL + '/analytics-test/second',
+      page_referrer: baseURL + '/analytics-test/first',
+      send_page_view: false,
+    }),
+  ]);
   expect((await events()).filter((event) => event[1] === 'page_view')).toEqual([
     [
       'event',
