@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+
+const author = await getEntry('authors', 'default');
+if (!author) throw new Error('Missing default author');
+const { Content } = await render(author);
+const { name, avatar, occupation, company, email, linkedin, github } =
+  author.data;
+---
+
+<Base title="關於作者" path="/about">
+  <div class="reading">
+    <h1>關於作者</h1>
+    <div class="about-author">
+      {avatar && <img src={avatar} alt="" width="96" height="96" />}
+      <div>
+        <h2>{name}</h2>
+        <p>
+          {occupation}・{company}
+        </p>
+        <div class="footer-links">
+          {email && <a href={`mailto:${email}`}>電郵</a>}
+          {linkedin && <a href={linkedin}>LinkedIn</a>}
+          {github && <a href={github}>GitHub</a>}
+        </div>
+      </div>
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+</Base>

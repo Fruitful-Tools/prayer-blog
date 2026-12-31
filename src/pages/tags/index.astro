@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import { prayerTags, publishedPrayers, tagPath } from '@/lib/prayers';
+const tags = prayerTags(await publishedPrayers());
+---
+
+<Base title="標籤" path="/tags">
+  <h1>標籤</h1>
+  <ul class="chips">
+    {tags.map((tag) => (
+      <li>
+        <a href={tagPath(tag.id)}>
+          {tag.label} ({tag.prayers.length})
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { prayerPath, type Prayer } from '@/lib/prayers';
+import PrayerTags from './PrayerTags.astro';
+
+interface Props {
+  prayers: Prayer[];
+}
+
+const { prayers } = Astro.props;
+---
+
+<ul class="prayer-list">
+  {prayers.map((prayer) => (
+    <li>
+      <time datetime={prayer.data.date}>{prayer.data.date}</time>
+      <div>
+        <h2>
+          <a href={prayerPath(prayer)}>{prayer.data.title}</a>
+        </h2>
+        <p>{prayer.data.summary}</p>
+        <PrayerTags tags={prayer.data.tags} />
+      </div>
+    </li>
+  ))}
+</ul>

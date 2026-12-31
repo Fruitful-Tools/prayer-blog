@@ -1,6 +1,6 @@
 ---
 title: 為丈夫禱告 - 第31天
-date: '2024-04-31'
+date: '2024-05-01'
 tags: ['husband', 'blessing']
 draft: false
 summary: 求主將賜給亞伯拉罕的福賜給___...

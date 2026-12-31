@@ -1,0 +1,6 @@
+---
+import PrayerArchive from '@/components/PrayerArchive.astro';
+import { publishedPrayers } from '@/lib/prayers';
+---
+
+<PrayerArchive prayers={await publishedPrayers()} page={1} />

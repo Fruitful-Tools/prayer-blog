@@ -1,0 +1,101 @@
+---
+import { render } from 'astro:content';
+import PrayerTags from '@/components/PrayerTags.astro';
+import Base from '@/layouts/Base.astro';
+import {
+  prayerAuthors,
+  prayerPath,
+  publishedPrayers,
+  type Prayer,
+} from '@/lib/prayers';
+import { series, site } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const prayers = await publishedPrayers();
+  return prayers.map((prayer, index) => ({
+    params: { id: prayer.id },
+    props: { prayer, previous: prayers[index + 1], next: prayers[index - 1] },
+  }));
+}
+
+interface Props {
+  prayer: Prayer;
+  previous?: Prayer;
+  next?: Prayer;
+}
+const { prayer, previous, next } = Astro.props;
+const { Content, headings } = await render(prayer);
+const authors = await prayerAuthors(prayer);
+const { title, date, lastmod, summary, tags, source } = prayer.data;
+const path = prayerPath(prayer);
+const collection = series[prayer.id.split('/')[0] as keyof typeof series];
+---
+
+<Base
+  title={title}
+  path={path}
+  description={summary}
+  published={date}
+  modified={lastmod ?? date}
+  authors={authors.map(({ data }) => data.name)}
+>
+  <article class="reading">
+    <a class="series-link" href={collection.href}>
+      {collection.title}
+    </a>
+    <div data-pagefind-body>
+      <header class="reading-heading">
+        <h1 data-pagefind-meta="title">{title}</h1>
+        <div class="attribution" data-pagefind-ignore>
+          <time datetime={date}>{date}</time>
+          {authors.map(({ id, data }) =>
+            id === 'default' ? (
+              <a class="author" href="/about">
+                {data.name}
+              </a>
+            ) : (
+              <span class="author">{data.name}</span>
+            ),
+          )}
+        </div>
+        <meta data-pagefind-meta="summary[content]" content={summary} />
+        <span class="sr-only">
+          {summary} {tags.join(' ')}
+        </span>
+      </header>
+      <div class="prose" data-prayer-body>
+        <Content />
+      </div>
+      {source && (
+        <p>
+          <a href={source}>禱告來源</a>
+        </p>
+      )}
+    </div>
+    {headings.length > 0 && (
+      <nav class="reading-links" aria-label="本文目錄">
+        {headings.map(({ slug, text }) => (
+          <a href={`#${slug}`}>{text}</a>
+        ))}
+      </nav>
+    )}
+    <PrayerTags tags={tags} />
+    <nav class="related" aria-label="相鄰的禱告">
+      {previous && (
+        <a href={prayerPath(previous)} rel="prev">
+          <span>上一篇</span>
+          {previous.data.title}
+        </a>
+      )}
+      {next && (
+        <a href={prayerPath(next)} rel="next">
+          <span>下一篇</span>
+          {next.data.title}
+        </a>
+      )}
+    </nav>
+    <a href={`${site.repository}/edit/main/data/prayer/${prayer.id}.md`}>
+      在 GitHub 提議修改
+    </a>
+  </article>
+</Base>

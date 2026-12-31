@@ -1,0 +1,28 @@
+---
+import PrayerList from '@/components/PrayerList.astro';
+import Base from '@/layouts/Base.astro';
+import { publishedPrayers } from '@/lib/prayers';
+import { site } from '@/lib/site';
+
+const prayers = await publishedPrayers();
+---
+
+<Base title={site.title} path="/">
+  <section class="home-intro">
+    <h1>{site.title}</h1>
+    <p>{site.description}</p>
+    <div class="intro-links">
+      <a class="primary-link" href="/prayer">
+        瀏覽禱告
+      </a>
+      <a href="/projects">依系列閱讀</a>
+    </div>
+  </section>
+  <section aria-labelledby="recent">
+    <h2 id="recent" class="section-title">
+      最新禱告
+    </h2>
+    <PrayerList prayers={prayers.slice(0, 5)} />
+    <a href="/prayer">查看所有禱告</a>
+  </section>
+</Base>

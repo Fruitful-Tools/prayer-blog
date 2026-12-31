@@ -1,0 +1,21 @@
+[
+  { "path": "/prayer", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/page/1", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/page/20", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/for-children/day1", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/for-wife/day1", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/for-husband/day31", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/for-family/day2", "status": 200, "mime": "text/html" },
+  { "path": "/prayer/luke-prayer/intro", "status": 200, "mime": "text/html" },
+  { "path": "/tags/child", "status": 200, "mime": "text/html" },
+  { "path": "/about", "status": 200, "mime": "text/html" },
+  { "path": "/projects", "status": 200, "mime": "text/html" },
+  { "path": "/search", "status": 200, "mime": "text/html" },
+  { "path": "/offline", "status": 200, "mime": "text/html" },
+  { "path": "/manifest.webmanifest", "status": 200 },
+  { "path": "/sw.js", "status": 200 },
+  { "path": "/feed.xml", "status": 200 },
+  { "path": "/tags/child/feed.xml", "status": 200 },
+  { "path": "/pagefind/pagefind.js", "status": 200 },
+  { "path": "/prayer/missing", "status": 404, "mime": "text/html" }
+]
