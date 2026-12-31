@@ -72,6 +72,39 @@ test('Traditional Chinese tag labels preserve the published English URLs', async
   expect(await feed.text()).toContain('<channel><title>孩子</title>');
 });
 
+test('the footer opens a subscription page while RSS readers keep the feed URL', async ({
+  context,
+  page,
+  request,
+}) => {
+  const feedUrl = 'https://prayer.fruitful-tools.com/feed.xml';
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'RSS 訂閱' })
+    .click();
+  await expect(page).toHaveURL(/\/rss$/);
+  await expect(
+    page.getByRole('heading', { name: 'RSS 訂閱', level: 1 }),
+  ).toBeVisible();
+  await expect(page.getByRole('textbox', { name: '訂閱網址' })).toHaveValue(
+    feedUrl,
+  );
+  await page.getByRole('button', { name: '複製網址' }).click();
+  await expect(page.getByText('已複製訂閱網址。')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    feedUrl,
+  );
+  await expect(
+    page.locator('link[rel="alternate"][type="application/rss+xml"]'),
+  ).toHaveAttribute('href', '/feed.xml');
+  const feed = await request.get('/feed.xml');
+  expect(feed.ok()).toBe(true);
+  expect(await feed.text()).toContain('<rss version="2.0">');
+});
+
 test('mobile menu and persisted theme work without a client framework', async ({
   page,
 }) => {
