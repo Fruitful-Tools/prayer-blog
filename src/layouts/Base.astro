@@ -128,36 +128,42 @@ const analyticsId =
     <main id="main" class="site-width" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-width site-footer">
-      <div class="footer-links">
-        <a href={`${site.repository}/blob/main/CONTRIBUTOR.md`}>投稿指南</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/offline">離線閱讀</a>
-      </div>
-      <div data-offline-controls hidden>
-        <p data-offline-status role="status"></p>
-        <button type="button" data-offline-action hidden>
-          檢查離線內容
-        </button>
+    <footer
+      class="site-width site-footer"
+      data-analytics={analyticsId}
+      data-analytics-origin={analyticsId ? site.origin : undefined}
+    >
+      <div class="footer-row">
+        <nav class="footer-links" aria-label="頁尾">
+          <a href={`${site.repository}/blob/main/CONTRIBUTOR.md`}>投稿指南</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="/offline">離線說明</a>
+          {analyticsId && (
+            <button type="button" data-analytics-settings hidden>
+              分析設定
+            </button>
+          )}
+        </nav>
+        <div class="footer-offline" data-offline-controls hidden>
+          <p data-offline-status role="status"></p>
+          <button type="button" data-offline-action hidden>
+            檢查離線內容
+          </button>
+        </div>
       </div>
       {analyticsId && (
-        <div
-          data-analytics={analyticsId}
-          data-analytics-origin={site.origin}
-          hidden
-        >
-          <p data-analytics-notice>
+        <div class="footer-consent" data-analytics-notice hidden>
+          <p>
             允許使用 Google Analytics 統計網站造訪次數。你可以隨時更改選擇。
           </p>
-          <button type="button" data-analytics-allow>
-            允許分析
-          </button>
-          <button type="button" data-analytics-deny>
-            拒絕分析
-          </button>
-          <button type="button" data-analytics-settings hidden>
-            分析設定
-          </button>
+          <div class="footer-choices">
+            <button type="button" data-analytics-allow>
+              允許分析
+            </button>
+            <button type="button" data-analytics-deny>
+              拒絕分析
+            </button>
+          </div>
         </div>
       )}
     </footer>
