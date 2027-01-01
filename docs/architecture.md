@@ -1,6 +1,6 @@
 # Architecture
 
-Astro 7 renders Markdown with Sätteri and validates frontmatter in build-time content collections. Use static components and layouts, Tailwind CSS, and small browser modules for search, theme, analytics consent, and offline status. Markdown headings keep their anchor IDs while article headings sit under the page title. [Content collections](https://docs.astro.build/en/guides/content-collections/)
+Astro 7 renders Markdown with Sätteri and validates frontmatter in build-time content collections. Use static components and layouts, Tailwind CSS, and small browser modules for search, theme, analytics consent, and offline status. Markdown headings keep their anchor IDs while article headings sit under the page title. Quoted passages with Latin text and no CJK characters carry `lang="en"` so screen readers switch language. [Content collections](https://docs.astro.build/en/guides/content-collections/)
 
 `data/prayer/<series>/<slug>.md` produces `/prayer/<series>/<slug>`. The same filtered collection supplies archive pages, tags, feeds, and the sitemap. `/prayer/page/1` continues to serve the first archive page. It stays outside the sitemap. Authors and sources are carried forward from the original corpus. The invalid source date for `for-husband/day31` is stored as `2024-05-01`, the date the previous site displayed.
 
