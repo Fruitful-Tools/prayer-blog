@@ -6,3 +6,6 @@ dist/
 test-results/
 playwright-report/
 .wrangler/
+
+# Verify the exact installed bytes against skills-lock.json.
+.agents/skills/publishing-*/
