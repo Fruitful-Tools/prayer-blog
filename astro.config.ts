@@ -7,6 +7,7 @@ export default defineConfig({
   site: site.origin,
   output: 'static',
   trailingSlash: 'never',
+  prerenderConflictBehavior: 'error',
   build: { format: 'file', inlineStylesheets: 'never' },
   markdown: {
     processor: satteri({
