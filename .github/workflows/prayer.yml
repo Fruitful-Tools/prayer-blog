@@ -26,7 +26,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: fruitful-prayer-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  # Pass dependency-review: true when the pinned publishing-workflows exposes the input.
   validate:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && vars.PRAYER_DEPLOY_READY != 'true')
     uses: schwannden/publishing-workflows/.github/workflows/validate.yml@ed77b11b8d6599d98079d6de31b417e72bef3b76
