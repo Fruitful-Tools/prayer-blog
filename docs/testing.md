@@ -1,6 +1,6 @@
 # Verification
 
-Run `npm ci`, `npx playwright install chromium` and `npm run validate`. The checks cover the supported static routes, feed output, metadata, offline asset hashes, consent, dark mode, mobile navigation, Chinese body search and offline launch. Browser coverage exercises a transient 429 retry, a failed asset integrity check, activation with an existing installation, downgrade and the repair worker.
+Run `npm ci`, `npx playwright install chromium` and `npm run validate`. The checks cover the supported static routes, feed output, metadata, offline asset hashes, consent, reopening settings, GPC and DNT refusal, dark mode, mobile navigation, Chinese body search and offline launch. Browser coverage exercises a transient 429 retry, a failed asset integrity check, activation with an existing installation, downgrade and the repair worker.
 
 Playwright runs every spec in a desktop project (Desktop Chrome) and a mobile project (Pixel 7). The accessibility spec runs axe against `/`, `/prayer/for-children/day1`, `/about` and `/search` with the WCAG 2.0, 2.1 and 2.2 A and AA tags, and fails on any violation. Run one project with `npm run test:e2e -- --project=desktop` or one spec with `npm run test:e2e -- e2e/accessibility.spec.ts`. CI sets one retry, forbids `test.only` and limits the browser run to 15 minutes. Local runs have no retry and no global limit.
 

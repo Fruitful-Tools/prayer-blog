@@ -12,6 +12,15 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
   let started = false;
   let counted = false;
 
+  function hasPrivacySignal() {
+    if (navigator.globalPrivacyControl === true) return true;
+    const dnt =
+      navigator.doNotTrack ?? window.doNotTrack ?? navigator.msDoNotTrack;
+    return dnt === '1' || dnt === 'yes';
+  }
+
+  const privacySignal = hasPrivacySignal();
+
   const gtag = function () {
     (window.dataLayer ??= []).push(arguments);
   };
@@ -23,6 +32,10 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
   }
 
   function start() {
+    if (privacySignal) {
+      window[disableKey] = true;
+      return;
+    }
     window[disableKey] = false;
     const referrer = document.referrer ? new URL(document.referrer) : null;
     const page = {
@@ -40,7 +53,13 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurement)}`;
       gtag('js', new Date());
       // Give enhanced-measurement events the same URL defaults as the page view.
-      gtag('config', measurement, { ...page, send_page_view: false });
+      gtag('config', measurement, {
+        ...page,
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_flags: 'SameSite=Lax;Secure',
+      });
       document.head.append(script);
     }
     if (!counted) {
@@ -52,13 +71,12 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
   function render() {
     const decided = choice === 'allow' || choice === 'deny';
     controls.hidden = false;
-    allow.hidden = decided;
-    deny.hidden = decided;
-    notice.hidden = decided;
-    settings.hidden = !decided;
+    allow.hidden = deny.hidden = notice.hidden = decided || privacySignal;
+    settings.hidden = !decided || privacySignal;
   }
 
   function select(value) {
+    if (privacySignal) return;
     choice = value;
     try {
       localStorage.setItem(storageKey, value);
@@ -73,6 +91,7 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
   allow.addEventListener('click', () => select('allow'));
   deny.addEventListener('click', () => select('deny'));
   settings.addEventListener('click', () => {
+    if (privacySignal) return;
     allow.hidden = deny.hidden = notice.hidden = false;
     settings.hidden = true;
     allow.focus();
@@ -89,6 +108,7 @@ if (controls && controls.dataset.analyticsOrigin === location.origin) {
     else window[disableKey] = true;
     render();
   });
-  if (choice === 'allow') start();
+  if (privacySignal) window[disableKey] = true;
+  else if (choice === 'allow') start();
   render();
 }
