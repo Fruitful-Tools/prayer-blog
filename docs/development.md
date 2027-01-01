@@ -6,6 +6,6 @@ Use `npm run lint`, `npm run format:check` and `npm run typecheck` for focused c
 
 ## Git hooks
 
-Install the optional local hooks with `npm run hooks:install`. `lefthook` runs `npx --no-install lint-staged` before commit to format and lint staged files, and runs typecheck and unit tests before push. Run the pre-commit hook by hand with `npm run hooks:run`.
+The optional hooks live in `lefthook.yml`. Pre-commit runs `npx --no-install lint-staged`, which runs ESLint fixes and then Prettier on staged code files, and Prettier on staged CSS, JSON, Markdown, YAML and YML files. Pre-push runs `npm run typecheck` only. `npm test` checks generated `dist/` output and needs a fresh build, so unit tests stay in `npm run validate` and CI after the build step. Hooks never replace `npm run validate`. Run the pre-commit hook by hand with `npm run hooks:run`.
 
-Hooks are developer convenience and never replace CI. Build output checks and browser tests stay in CI, which sets `LEFTHOOK=0` and does not install hooks. Delete the hook entries or skip them with `LEFTHOOK=0` when needed.
+Installing hooks and skipping their execution are separate. A normal `npm ci` outside CI lets lefthook's postinstall write hooks into the repository's shared Git directory, so they apply to every linked worktree. Use `CI=true npm ci` or `npm ci --ignore-scripts` when the install must not write hooks there. `npm run hooks:install` writes them explicitly into the shared Git directory. `LEFTHOOK=0` skips hook execution for one command. CI installs with `CI=true` and runs `npm run validate` with `LEFTHOOK=0`.

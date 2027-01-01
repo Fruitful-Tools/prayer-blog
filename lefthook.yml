@@ -14,5 +14,3 @@ pre-push:
   jobs:
     - name: typecheck
       run: npm run typecheck
-    - name: unit-tests
-      run: npm test
