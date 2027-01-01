@@ -78,6 +78,18 @@ describe('Prayer release', () => {
     }
   });
 
+  it('marks quoted English passages as English while leaving Chinese quotes unmarked', () => {
+    const about = read(output + 'about.html');
+    expect(about).toMatch(/<blockquote lang="en">\s*<p>People go to God/);
+    expect(about).toMatch(
+      /<blockquote lang="en">\s*<p>Prayer the church's banquet/,
+    );
+    expect(about.match(/<blockquote lang="en">/g)).toHaveLength(4);
+    const chinese = read(output + 'prayer/for-children/day1.html');
+    expect(chinese).not.toContain('<blockquote lang="en">');
+    expect(chinese).toContain('<blockquote>');
+  });
+
   it('generates the advertised feeds and excludes utility pages from the sitemap', () => {
     const sitemap = read(output + 'sitemap.xml');
     expect(sitemap).not.toMatch(
